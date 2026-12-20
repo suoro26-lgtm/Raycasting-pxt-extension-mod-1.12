@@ -515,12 +515,25 @@ private collidesWithSolidSprites(x: number, y: number): boolean {
         const playerHalfW = this.sprSelf.width / this.tilemapScaleSize / 2 * fpx_scale
         const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2 * fpx_scale
 
-        if (
-            Math.abs(x - sx) < halfW + playerHalfW &&
-            Math.abs(y - sy) < halfH + playerHalfH
-        ) {
-            return true
-        }
+        if (this.spriteBillboard[spr.id] === false) {
+    const ang = this.spriteFixedAngle[spr.id] || 0
+    const c = Math.cos(ang)
+    const s = Math.sin(ang)
+    const ox = x - sx
+    const oy = y - sy
+    const along = ox * c + oy * s
+    const perp = 0 - ox * s + oy * c
+    const extAlong = playerHalfW * Math.abs(c) + playerHalfH * Math.abs(s)
+    const extPerp = playerHalfW * Math.abs(s) + playerHalfH * Math.abs(c)
+    if (Math.abs(along) < halfH + extAlong && Math.abs(perp) < halfW + extPerp) {
+        return true
+    }
+} else if (
+    Math.abs(x - sx) < halfW + playerHalfW &&
+    Math.abs(y - sy) < halfH + playerHalfH
+) {
+    return true
+}
     }
 
     return false
